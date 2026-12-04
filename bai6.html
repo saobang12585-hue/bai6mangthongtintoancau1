@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phiếu Học Tập Tương Tác - Tin Học 6 - Bài 6: Mạng Thông Tin Toàn Cầu</title>
+  <style>
+    /* ==========================================================================
+       1. THIẾT LẬP BIẾN MÀU SẮC & PHONG CÁCH CHUNG
+       Tông màu chủ đạo: Vàng (nhấn), Xanh đậm (nền tiêu đề), Hồng đậm (nút/điểm nhấn)
+       ========================================================================== */
+    :root {
+      --navy-dark: #102a5c;
+      --navy-main: #1e3a8a;
+      --navy-light: #2b4fb3;
+      --yellow-main: #facc15;
+      --yellow-dark: #eab308;
+      --yellow-soft: #fef9c3;
+      --pink-main: #db2777;
+      --pink-hover: #be185d;
+      --pink-soft: #fce7f3;
+      --white: #ffffff;
+      --bg-page: #f1f5f9;
+      --card-bg: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-light: #e2e8f0;
+      --green-main: #16a34a;
+      --green-soft: #dcfce7;
+      --red-main: #dc2626;
+      --red-soft: #fee2e2;
+      --orange-main: #ea580c;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 12px 30px rgba(16, 42, 92, 0.16);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: all 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 16px;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* Khung nội dung chính */
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==========================================================================
+       2. PHẦN ĐẦU TRANG (HEADER)
+       ========================================================================== */
+    .hero-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-main) 65%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 32px 20px 36px;
+      border-bottom: 6px solid var(--yellow-main);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Họa tiết trang trí nhẹ ở nền tiêu đề */
+    .hero-header::before,
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(250, 204, 21, 0.1);
+      pointer-events: none;
+    }
+    .hero-header::before {
+      width: 240px;
+      height: 240px;
+      top: -90px;
+      right: -60px;
+    }
+    .hero-header::after {
+      width: 160px;
+      height: 160px;
+      bottom: -60px;
+      left: -40px;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--yellow-main);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 6px 18px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.45rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 2.2vw, 1.12rem);
+      color: #e2e8f0;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    /* Thẻ nhập thông tin học sinh */
+    .student-info-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      text-align: left;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-group label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--yellow-main);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background-color: var(--white);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 600;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .input-group input:focus {
+      border-color: var(--yellow-main);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
+    }
+
+    /* ==========================================================================
+       3. THANH TIẾN ĐỘ (STICKY PROGRESS BAR)
+       ========================================================================== */
+    .progress-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 0;
+      margin-bottom: 24px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-label {
+      font-weight: 700;
+      color: var(--navy-main);
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-count-badge {
+      background-color: var(--pink-soft);
+      color: var(--pink-main);
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--yellow-main), var(--pink-main));
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ==========================================================================
+       4. THÔNG BÁO CẢNH BÁO CHƯA HOÀN THÀNH (THAY THẾ ALERT)
+       ========================================================================== */
+    .warning-banner {
+      display: none;
+      background-color: var(--yellow-soft);
+      border: 2px solid var(--yellow-dark);
+      border-left: 8px solid var(--yellow-dark);
+      color: #854d0e;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideDown 0.3s ease;
+    }
+
+    .warning-banner.show {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .warning-banner strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      color: #713f12;
+    }
+
+    .warning-close {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #854d0e;
+      cursor: pointer;
+      padding: 0 6px;
+      line-height: 1;
+    }
+
+    /* ==========================================================================
+       5. TIÊU ĐỀ TỪNG PHẦN (A, B, C, D)
+       ========================================================================== */
+    .section-block {
+      margin-bottom: 34px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background-color: var(--navy-main);
+      color: var(--white);
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      border-left: 7px solid var(--yellow-main);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .section-meta {
+      background-color: var(--yellow-main);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       6. THẺ CÂU HỎI (QUESTION CARDS)
+       ========================================================================== */
+    .question-card {
+      background-color: var(--white);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .question-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Trạng thái thẻ sau khi kiểm tra / chấm điểm */
+    .question-card.correct {
+      border-color: var(--green-main);
+      background-color: #f0fdf4;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.14);
+    }
+
+    .question-card.wrong {
+      border-color: var(--red-main);
+      background-color: #fef2f2;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.14);
+    }
+
+    .question-card.unanswered {
+      border-color: var(--yellow-dark);
+      background-color: #fefce8;
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.25);
+    }
+
+    .question-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .question-number {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--navy-main);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .question-points {
+      background-color: var(--yellow-soft);
+      color: #a16207;
+      border: 1px solid var(--yellow-main);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    /* Danh sách đáp án */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--card-bg);
+      border: 2px solid var(--border-light);
+      border-radius: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .option-item:hover {
+      background-color: #eff6ff;
+      border-color: var(--navy-light);
+      transform: translateX(3px);
+    }
+
+    .option-item input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--pink-main);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: var(--white);
+      border: 1.5px solid #cbd5e1;
+      font-weight: 800;
+      color: var(--navy-main);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .option-text {
+      font-size: 1rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* Khi đáp án được chọn */
+    .option-item.selected {
+      background-color: var(--pink-soft);
+      border-color: var(--pink-main);
+      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.14);
+    }
+
+    .option-item.selected .option-letter {
+      background-color: var(--pink-main);
+      border-color: var(--pink-main);
+      color: var(--white);
+    }
+
+    .option-item.selected .option-text {
+      font-weight: 700;
+      color: #831843;
+    }
+
+    /* Tô màu đáp án đúng khi chấm bài */
+    .option-item.reveal-correct {
+      background-color: var(--green-soft) !important;
+      border-color: var(--green-main) !important;
+    }
+
+    .option-item.reveal-correct .option-letter {
+      background-color: var(--green-main) !important;
+      border-color: var(--green-main) !important;
+      color: var(--white) !important;
+    }
+
+    .option-item.disabled {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* Phản hồi đúng/sai ngay dưới mỗi câu hỏi */
+    .question-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      animation: fadeSlideDown 0.25s ease;
+    }
+
+    .question-feedback.show-correct {
+      display: block;
+      background-color: var(--green-soft);
+      color: #166534;
+      border-left: 5px solid var(--green-main);
+    }
+
+    .question-feedback.show-wrong {
+      display: block;
+      background-color: var(--red-soft);
+      color: #991b1b;
+      border-left: 5px solid var(--red-main);
+    }
+
+    /* ==========================================================================
+       7. KHU VỰC NÚT CHẤM ĐIỂM & LÀM LẠI
+       ========================================================================== */
+    .action-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 34px 0 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 16px 36px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-md);
+      min-width: 210px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-grade {
+      background: linear-gradient(135deg, var(--pink-main) 0%, #ec4899 100%);
+      color: var(--white);
+      border-bottom: 4px solid #9d174d;
+    }
+
+    .btn-grade:hover {
+      background: linear-gradient(135deg, var(--pink-hover) 0%, var(--pink-main) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(219, 39, 119, 0.35);
+    }
+
+    .btn-reset {
+      background-color: var(--white);
+      color: var(--navy-main);
+      border: 2.5px solid var(--navy-main);
+      border-bottom-width: 4px;
+    }
+
+    .btn-reset:hover {
+      background-color: var(--navy-main);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       8. BẢNG KẾT QUẢ (RESULT CARD)
+       ========================================================================== */
+    .result-card {
+      display: none;
+      background: linear-gradient(180deg, var(--white) 0%, #f8fafc 100%);
+      border: 3px solid var(--navy-main);
+      border-top: 10px solid var(--yellow-main);
+      border-radius: 24px;
+      padding: 30px 24px;
+      margin-top: 24px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    .result-title {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+
+    .result-student {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .result-box {
+      background-color: var(--white);
+      border: 2px solid var(--border-light);
+      border-radius: 16px;
+      padding: 18px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .result-box.highlight {
+      background: linear-gradient(135deg, var(--navy-main), var(--navy-dark));
+      border-color: var(--navy-dark);
+      color: var(--white);
+    }
+
+    .result-box-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .result-box.highlight .result-box-label {
+      color: var(--yellow-main);
+    }
+
+    .result-box-value {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 900;
+      color: var(--pink-main);
+    }
+
+    .result-box.highlight .result-box-value {
+      color: var(--white);
+    }
+
+    .result-remark {
+      display: inline-block;
+      background-color: var(--yellow-soft);
+      border: 2px solid var(--yellow-main);
+      color: var(--navy-dark);
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      font-weight: 800;
+      padding: 14px 28px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       9. HIỆU ỨNG PHÁO GIẤY NHẸ KHI ĐẠT >= 9 ĐIỂM
+       ========================================================================== */
+    .confetti-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      font-size: 22px;
+      animation: confettiFall linear forwards;
+      opacity: 0.92;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      85% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(105vh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.94) translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       10. CHÂN TRANG (FOOTER) & RESPONSIVE
+       ========================================================================== */
+    .footer-note {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       11. KHU VỰC LƯU TRỮ & QUẢN LÝ KẾT QUẢ HỌC SINH
+       ========================================================================== */
+    .records-section {
+      margin-top: 36px;
+      background-color: var(--white);
+      border: 2px solid var(--border-light);
+      border-top: 6px solid var(--navy-main);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .records-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .records-title-wrap h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .storage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--green-soft);
+      color: #166534;
+      margin-top: 6px;
+    }
+
+    .records-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-export {
+      background-color: var(--navy-main);
+      color: var(--white);
+    }
+
+    .btn-export:hover {
+      background-color: var(--navy-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-clear-all {
+      background-color: var(--red-soft);
+      color: var(--red-main);
+      border: 1.5px solid #fecaca;
+    }
+
+    .btn-clear-all:hover {
+      background-color: var(--red-main);
+      color: var(--white);
+    }
+
+    .records-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-pill {
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat-pill-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-pill-value {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--navy-main);
+    }
+
+    .records-toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border-light);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--navy-main);
+    }
+
+    .records-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-light);
+    }
+
+    .records-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.93rem;
+    }
+
+    .records-table th {
+      background-color: var(--navy-main);
+      color: var(--white);
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      white-space: nowrap;
+    }
+
+    .records-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+
+    .records-table tbody tr:nth-child(even) {
+      background-color: var(--card-bg);
+    }
+
+    .records-table tbody tr:hover {
+      background-color: #eff6ff;
+    }
+
+    .score-chip {
+      display: inline-block;
+      background-color: var(--pink-soft);
+      color: var(--pink-main);
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .btn-delete-row {
+      background: none;
+      border: 1px solid #fecaca;
+      color: var(--red-main);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-delete-row:hover {
+      background-color: var(--red-main);
+      color: var(--white);
+    }
+
+    .empty-records {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .save-notice {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #166534;
+    }
+
+    /* Hộp thoại xác nhận tùy chỉnh (thay thế confirm/alert) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--white);
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      border-top: 6px solid var(--pink-main);
+    }
+
+    .modal-box h3 {
+      color: var(--navy-dark);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sheet {
+      background-color: var(--green-main);
+      color: var(--white);
+    }
+
+    .btn-sheet:hover {
+      background-color: #15803d;
+      transform: translateY(-1px);
+    }
+
+    .modal-box.modal-wide {
+      max-width: 640px;
+      text-align: left;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-top-color: var(--green-main);
+    }
+
+    .sheet-step-list {
+      margin: 10px 0 14px 18px;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .sheet-step-list li {
+      margin-bottom: 6px;
+    }
+
+    .sheet-code-box {
+      width: 100%;
+      height: 150px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.82rem;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      border: 1.5px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .sheet-url-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border-light);
+      font-family: inherit;
+      font-size: 0.93rem;
+      margin: 6px 0 10px;
+      outline: none;
+    }
+
+    .sheet-url-input:focus {
+      border-color: var(--green-main);
+    }
+
+    .sheet-status-msg {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      min-height: 20px;
+      color: #166534;
+    }
+
+    @media (max-width: 700px) {
+      .student-info-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .records-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .question-card {
+        padding: 16px;
+      }
+
+      .option-item {
+        padding: 12px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Khu vực hiệu ứng chúc mừng khi đạt >= 9 điểm -->
+  <div id="confettiContainer" class="confetti-container" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       PHẦN ĐẦU TRANG: TIÊU ĐỀ & THÔNG TIN HỌC SINH
+       ======================================================================== -->
+  <header class="hero-header">
+    <div class="container header-inner">
+      <div class="badge-top">🌐 PHIẾU HỌC TẬP TƯƠNG TÁC</div>
+      <h1 class="hero-title">TIN HỌC 6 – BÀI 6: MẠNG THÔNG TIN TOÀN CẦU</h1>
+      <p class="hero-subtitle">Chủ đề 3: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin (SGK Kết nối tri thức với cuộc sống)</p>
+
+      <div class="student-info-card">
+        <div class="input-group">
+          <label for="studentName">👤 Họ và tên:</label>
+          <input type="text" id="studentName" placeholder="Nhập họ và tên của em...">
+        </div>
+        <div class="input-group">
+          <label for="studentClass">🏫 Lớp:</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 6A1">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       THANH TIẾN ĐỘ LÀM BÀI (CỐ ĐỊNH KHI CUỘN)
+       ======================================================================== -->
+  <div class="progress-sticky">
+    <div class="container">
+      <div class="progress-header">
+        <div class="progress-label">
+          <span>📊 Tiến độ làm bài:</span>
+          <span id="progressText">Câu 0 / 20</span>
+        </div>
+        <div class="progress-count-badge" id="progressPercent">Đã hoàn thành: 0/20 câu</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       NỘI DUNG CHÍNH: CẢNH BÁO, 20 CÂU HỎI, NÚT CHẤM ĐIỂM & KẾT QUẢ
+       ======================================================================== -->
+  <main class="container">
+
+    <!-- Thông báo chống bỏ sót câu hỏi -->
+    <div id="warningBanner" class="warning-banner" role="alert">
+      <div>
+        <strong>⚠️ Em chưa hoàn thành tất cả câu hỏi!</strong>
+        <span>Hãy kiểm tra lại các câu chưa trả lời (được đánh dấu viền màu vàng) trước khi chấm điểm.</span>
+      </div>
+      <button type="button" class="warning-close" id="closeWarningBtn" aria-label="Đóng thông báo">×</button>
+    </div>
+
+    <!-- Khu vực hiển thị tự động 4 phần và 20 câu hỏi -->
+    <form id="quizForm" novalidate>
+      <div id="quizContainer"></div>
+
+      <!-- Các nút điều khiển chính -->
+      <div class="action-bar">
+        <button type="button" id="gradeBtn" class="btn btn-grade">🏆 CHẤM ĐIỂM</button>
+        <button type="button" id="resetBtn" class="btn btn-reset">🔄 LÀM LẠI</button>
+      </div>
+    </form>
+
+    <!-- Bảng kết quả sau khi chấm điểm -->
+    <section id="resultCard" class="result-card" aria-live="polite">
+      <h2 class="result-title">🎯 KẾT QUẢ CỦA EM</h2>
+      <p id="resultStudentInfo" class="result-student"></p>
+
+      <div class="result-grid">
+        <div class="result-box">
+          <div class="result-box-label">TỔNG ĐIỂM</div>
+          <div id="totalPValue" class="result-box-value">0P / 380P</div>
+        </div>
+        <div class="result-box highlight">
+          <div class="result-box-label">ĐIỂM QUY ĐỔI</div>
+          <div id="score10Value" class="result-box-value">0.0 / 10</div>
+        </div>
+        <div class="result-box">
+          <div class="result-box-label">SỐ CÂU ĐÚNG</div>
+          <div id="correctCountValue" class="result-box-value">0 / 20</div>
+        </div>
+      </div>
+
+      <div id="resultRemark" class="result-remark">NHẬN XÉT: ...</div>
+      <div id="saveNotice" class="save-notice"></div>
+    </section>
+
+    <!-- ======================================================================
+         BẢNG LƯU TRỮ THÔNG TIN & KẾT QUẢ HỌC SINH SAU KHI LÀM BÀI
+         ====================================================================== -->
+    <section id="recordsSection" class="records-section" aria-label="Bảng lưu kết quả học sinh">
+      <div class="records-header">
+        <div class="records-title-wrap">
+          <h2>📋 BẢNG LƯU KẾT QUẢ HỌC SINH</h2>
+          <div id="storageBadge" class="storage-badge">📊 Chưa kết nối Google Sheet (đang lưu trên máy)</div>
+        </div>
+        <div class="records-actions">
+          <button type="button" id="openSheetModalBtn" class="btn-sm btn-sheet">📊 Kết nối Google Sheet</button>
+          <button type="button" id="exportCsvBtn" class="btn-sm btn-export">📥 Xuất Excel (.csv)</button>
+          <button type="button" id="clearAllBtn" class="btn-sm btn-clear-all">🗑️ Xóa danh sách</button>
+        </div>
+      </div>
+
+      <!-- Thống kê nhanh -->
+      <div class="records-stats">
+        <div class="stat-pill">
+          <div class="stat-pill-label">Tổng số bài đã lưu</div>
+          <div id="statTotalCount" class="stat-pill-value">0</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-label">Điểm trung bình (/10)</div>
+          <div id="statAvgScore" class="stat-pill-value">0.0</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-label">Đạt Xuất sắc (≥ 9.0)</div>
+          <div id="statExcellentCount" class="stat-pill-value">0</div>
+        </div>
+      </div>
+
+      <!-- Thanh tìm kiếm theo tên hoặc lớp -->
+      <div class="records-toolbar">
+        <input
+          type="text"
+          id="recordSearchInput"
+          class="search-input"
+          placeholder="🔍 Tìm theo họ tên hoặc lớp (ví dụ: 6A1)..."
+        >
+      </div>
+
+      <!-- Bảng danh sách kết quả -->
+      <div class="records-table-wrap">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Họ và tên</th>
+              <th>Lớp</th>
+              <th>Số câu đúng</th>
+              <th>Tổng P</th>
+              <th>Điểm /10</th>
+              <th>Nhận xét</th>
+              <th>Thời gian nộp</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody">
+            <tr>
+              <td colspan="9" class="empty-records">Chưa có bài làm nào được lưu. Khi học sinh bấm "CHẤM ĐIỂM", kết quả sẽ tự động lưu tại đây.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Phiếu học tập tương tác môn Tin học 6 – SGK Kết nối tri thức với cuộc sống • Tích hợp bảng lưu kết quả học sinh.
+    </footer>
+  </main>
+
+  <!-- Hộp thoại xác nhận xóa tùy chỉnh -->
+  <div id="confirmModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-box">
+      <h3 id="confirmModalTitle">Xác nhận xóa dữ liệu</h3>
+      <p id="confirmModalMessage">Thầy/cô có chắc chắn muốn xóa kết quả này không?</p>
+      <div class="modal-actions">
+        <button type="button" id="modalCancelBtn" class="btn-sm btn-export" style="background-color: #64748b;">Hủy</button>
+        <button type="button" id="modalConfirmBtn" class="btn-sm btn-clear-all" style="background-color: var(--red-main); color: #fff;">Xóa ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp thoại cài đặt kết nối Google Sheet cho tài khoản saobang12585@gmail.com -->
+  <div id="sheetModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="sheetModalTitle">
+    <div class="modal-box modal-wide">
+      <h3 id="sheetModalTitle">📊 Kết nối Google Sheet (saobang12585@gmail.com)</h3>
+      <p style="margin-bottom: 8px;">Để kết quả của học sinh tự động ghi vào Google Sheet của <strong>saobang12585@gmail.com</strong>, thầy/cô thực hiện 4 bước một lần duy nhất:</p>
+      <ol class="sheet-step-list">
+        <li>Đăng nhập Gmail <strong>saobang12585@gmail.com</strong>, tạo 1 trang tính mới tại <strong>sheets.google.com</strong>.</li>
+        <li>Trên thanh menu Google Sheet, chọn <strong>Tiện ích mở rộng (Extensions) → Apps Script</strong>, xóa mã cũ và dán đoạn mã dưới đây vào rồi bấm <strong>Lưu</strong>.</li>
+        <li>Bấm <strong>Triển khai (Deploy) → Tùy chọn triển khai mới → Loại: Ứng dụng web (Web app)</strong>. Chọn <em>Thực thi dưới dạng: Tôi (saobang12585@gmail.com)</em> và <em>Người có quyền truy cập: Bất kỳ ai (Anyone)</em> → bấm <strong>Triển khai</strong>.</li>
+        <li>Sao chép <strong>URL ứng dụng web</strong> (dạng <code>https://script.google.com/macros/s/.../exec</code>) dán vào ô bên dưới rồi bấm <strong>Lưu kết nối</strong>.</li>
+      </ol>
+
+      <label for="appsScriptCode" style="font-weight: 700; font-size: 0.9rem; color: var(--navy-dark);">Mã Google Apps Script:</label>
+      <textarea id="appsScriptCode" class="sheet-code-box" readonly>function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(['Thời gian nộp', 'Họ và tên', 'Lớp', 'Số câu đúng', 'Tổng điểm P', 'Điểm thang 10', 'Nhận xét']);
+    }
+    var data = JSON.parse(e.postData.contents);
+    sheet.appendRow([
+      data.submittedAtText || new Date().toLocaleString('vi-VN'),
+      data.studentName || '',
+      data.studentClass || '',
+      (data.correctCount || 0) + '/' + (data.totalQuestions || 20),
+      (data.totalP || 0) + '/' + (data.maxP || 380),
+      data.score10 || 0,
+      data.remark || ''
+    ]);
+    return ContentService.createTextOutput(JSON.stringify({ status: 'success' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</textarea>
+      <div style="margin-bottom: 14px;">
+        <button type="button" id="copyScriptBtn" class="btn-sm btn-export">📋 Sao chép mã Apps Script</button>
+      </div>
+
+      <label for="sheetUrlInput" style="font-weight: 700; font-size: 0.9rem; color: var(--navy-dark);">Dán URL Ứng dụng web (Google Apps Script) vào đây:</label>
+      <input type="url" id="sheetUrlInput" class="sheet-url-input" placeholder="https://script.google.com/macros/s/.../exec">
+      <div id="sheetStatusMsg" class="sheet-status-msg"></div>
+
+      <div class="modal-actions" style="justify-content: flex-end;">
+        <button type="button" id="closeSheetModalBtn" class="btn-sm btn-export" style="background-color: #64748b;">Đóng</button>
+        <button type="button" id="saveSheetUrlBtn" class="btn-sm btn-sheet">💾 Lưu kết nối</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MÃ JAVASCRIPT XỬ LÝ TOÀN BỘ LOGIC TRẮC NGHIỆM, CHẤM ĐIỂM & LƯU GOOGLE SHEET
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         CẤU HÌNH GOOGLE SHEET CỦA GIÁO VIÊN (saobang12585@gmail.com)
+         Sau khi triển khai Apps Script, thầy/cô có thể dán trực tiếp URL vào đây
+         trước khi gửi file .html cho học sinh để học sinh không cần cài đặt gì thêm.
+         ---------------------------------------------------------------------- */
+      const TARGET_GOOGLE_EMAIL = 'saobang12585@gmail.com';
+      const DEFAULT_GOOGLE_SHEET_URL = ''; // Dán URL https://script.google.com/macros/s/.../exec vào giữa dấu nháy
+      const STORAGE_KEY_RECORDS = 'tin6_bai6_student_records_v1';
+      const STORAGE_KEY_SHEET_URL = 'tin6_bai6_google_sheet_url_v1';
+
+      /* ----------------------------------------------------------------------
+         1. DỮ LIỆU 4 PHẦN VÀ 20 CÂU HỎI CHUẨN XÁC THEO YÊU CẦU
+         Tổng điểm tối đa: 8*10 + 6*20 + 4*30 + 2*30 = 380P
+         ---------------------------------------------------------------------- */
+      const MAX_POINTS = 380;
+
+      const SECTIONS = [
+        {
+          id: 'partA',
+          title: '🟢 PHẦN A – NHẬN BIẾT',
+          meta: 'Câu 1 → Câu 8 • +10P / câu'
+        },
+        {
+          id: 'partB',
+          title: '🔵 PHẦN B – THÔNG HIỂU',
+          meta: 'Câu 9 → Câu 14 • +20P / câu'
+        },
+        {
+          id: 'partC',
+          title: '🟠 PHẦN C – VẬN DỤNG THẤP',
+          meta: 'Câu 15 → Câu 18 • +30P / câu'
+        },
+        {
+          id: 'partD',
+          title: '🔴 PHẦN D – VẬN DỤNG CAO – TÌNH HUỐNG',
+          meta: 'Câu 19 → Câu 20 • +30P / câu'
+        }
+      ];
+
+      const QUESTIONS = [
+        // ==================== PHẦN A – NHẬN BIẾT (10P/câu) ====================
+        {
+          id: 1,
+          section: 'partA',
+          label: 'Câu 1',
+          points: 10,
+          text: 'WWW là viết tắt của cụm từ nào sau đây?',
+          options: {
+            A: 'World Wide Web',
+            B: 'World Web Wide',
+            C: 'Web World Wide',
+            D: 'Wide World Website'
+          },
+          correct: 'A'
+        },
+        {
+          id: 2,
+          section: 'partA',
+          label: 'Câu 2',
+          points: 10,
+          text: 'Website là gì?',
+          options: {
+            A: 'Một phần mềm dùng để soạn thảo văn bản.',
+            B: 'Một tập hợp các trang web liên quan được truy cập thông qua một địa chỉ.',
+            C: 'Một thiết bị dùng để kết nối Internet.',
+            D: 'Một loại máy tính.'
+          },
+          correct: 'B'
+        },
+        {
+          id: 3,
+          section: 'partA',
+          label: 'Câu 3',
+          points: 10,
+          text: 'Trang web là gì?',
+          options: {
+            A: 'Một văn bản thông thường không có liên kết.',
+            B: 'Một trang văn bản đặc biệt tích hợp nhiều dạng dữ liệu và có các liên kết.',
+            C: 'Một phần mềm trình duyệt.',
+            D: 'Một địa chỉ email.'
+          },
+          correct: 'B'
+        },
+        {
+          id: 4,
+          section: 'partA',
+          label: 'Câu 4',
+          points: 10,
+          text: 'Phần mềm nào sau đây là trình duyệt web?',
+          options: {
+            A: 'Microsoft Word',
+            B: 'Microsoft Excel',
+            C: 'Google Chrome',
+            D: 'Paint'
+          },
+          correct: 'C'
+        },
+        {
+          id: 5,
+          section: 'partA',
+          label: 'Câu 5',
+          points: 10,
+          text: 'Để truy cập một trang web khi đã biết địa chỉ, em thường nhập địa chỉ đó vào:',
+          options: {
+            A: 'Thanh công cụ vẽ.',
+            B: 'Thanh địa chỉ của trình duyệt.',
+            C: 'Thanh trạng thái.',
+            D: 'Cửa sổ soạn thảo văn bản.'
+          },
+          correct: 'B'
+        },
+        {
+          id: 6,
+          section: 'partA',
+          label: 'Câu 6',
+          points: 10,
+          text: 'Khi con trỏ chuột chuyển thành hình bàn tay khi di chuyển trên một nội dung, điều đó thường cho biết:',
+          options: {
+            A: 'Nội dung đó có thể được nhấp để thực hiện một liên kết.',
+            B: 'Máy tính đang bị lỗi.',
+            C: 'Trang web đã bị đóng.',
+            D: 'Không thể tương tác với nội dung đó.'
+          },
+          correct: 'A'
+        },
+        {
+          id: 7,
+          section: 'partA',
+          label: 'Câu 7',
+          points: 10,
+          text: 'WWW là:',
+          options: {
+            A: 'Hệ thống các website trên Internet.',
+            B: 'Một loại máy tính.',
+            C: 'Một phần mềm diệt virus.',
+            D: 'Một mạng xã hội.'
+          },
+          correct: 'A'
+        },
+        {
+          id: 8,
+          section: 'partA',
+          label: 'Câu 8',
+          points: 10,
+          text: 'Một địa chỉ dùng để truy cập một website được gọi là:',
+          options: {
+            A: 'Địa chỉ website.',
+            B: 'Tên tệp.',
+            C: 'Tên máy tính.',
+            D: 'Mật khẩu.'
+          },
+          correct: 'A'
+        },
+
+        // ==================== PHẦN B – THÔNG HIỂU (20P/câu) ====================
+        {
+          id: 9,
+          section: 'partB',
+          label: 'Câu 9',
+          points: 20,
+          text: 'Vì sao có thể nói thông tin trên Internet được tổ chức thành các trang web có liên kết với nhau?',
+          options: {
+            A: 'Vì mọi trang web đều có cùng nội dung.',
+            B: 'Vì các trang web có thể liên kết đến những trang hoặc nội dung khác.',
+            C: 'Vì Internet chỉ chứa văn bản.',
+            D: 'Vì mỗi website chỉ có một trang.'
+          },
+          correct: 'B'
+        },
+        {
+          id: 10,
+          section: 'partB',
+          label: 'Câu 10',
+          points: 20,
+          text: 'Điểm khác nhau cơ bản giữa website và trang web là gì?',
+          options: {
+            A: 'Website là tập hợp các trang web liên quan được truy cập thông qua một địa chỉ; trang web là một trang cụ thể trong website.',
+            B: 'Website và trang web hoàn toàn giống nhau.',
+            C: 'Trang web luôn lớn hơn website.',
+            D: 'Website chỉ chứa hình ảnh còn trang web chỉ chứa văn bản.'
+          },
+          correct: 'A'
+        },
+        {
+          id: 11,
+          section: 'partB',
+          label: 'Câu 11',
+          points: 20,
+          text: 'Bạn An muốn đọc thông tin về thời tiết trên Internet. Cách làm nào phù hợp nhất?',
+          options: {
+            A: 'Mở trình duyệt web và truy cập một trang thông tin thời tiết.',
+            B: 'Mở phần mềm máy tính.',
+            C: 'Tắt kết nối Internet.',
+            D: 'Mở phần mềm vẽ.'
+          },
+          correct: 'A'
+        },
+        {
+          id: 12,
+          section: 'partB',
+          label: 'Câu 12',
+          points: 20,
+          text: 'Tại sao người dùng cần trình duyệt web khi muốn truy cập các trang web?',
+          options: {
+            A: 'Vì trình duyệt web là phần mềm giúp người sử dụng truy cập các trang web trên Internet.',
+            B: 'Vì trình duyệt web dùng để tạo máy tính.',
+            C: 'Vì trình duyệt web thay thế Internet.',
+            D: 'Vì trình duyệt web chỉ dùng để chơi trò chơi.'
+          },
+          correct: 'A'
+        },
+        {
+          id: 13,
+          section: 'partB',
+          label: 'Câu 13',
+          points: 20,
+          text: 'Bạn Minh đang xem một bài viết trên website. Bạn nháy chuột vào một dòng chữ và trình duyệt chuyển sang một nội dung khác. Điều gì đã xảy ra?',
+          options: {
+            A: 'Minh đã xóa bài viết cũ.',
+            B: 'Minh đã sử dụng một liên kết để chuyển đến nội dung khác.',
+            C: 'Minh đã tắt trình duyệt.',
+            D: 'Minh đã ngắt Internet.'
+          },
+          correct: 'B'
+        },
+        {
+          id: 14,
+          section: 'partB',
+          label: 'Câu 14',
+          points: 20,
+          text: 'Một website có thể chứa nhiều dạng thông tin như văn bản, hình ảnh, âm thanh và video. Điều này cho thấy:',
+          options: {
+            A: 'Trang web chỉ dùng để đọc văn bản.',
+            B: 'Thông tin trên web có thể được trình bày dưới nhiều dạng khác nhau.',
+            C: 'Internet chỉ lưu trữ hình ảnh.',
+            D: 'Website không thể có liên kết.'
+          },
+          correct: 'B'
+        },
+
+        // ==================== PHẦN C – VẬN DỤNG THẤP (30P/câu) ====================
+        {
+          id: 15,
+          section: 'partC',
+          label: 'Câu 15',
+          points: 30,
+          text: 'Em muốn truy cập trang Bách khoa toàn thư mở tiếng Việt có địa chỉ:\nhttps://vi.wikipedia.org\nThao tác nào dưới đây là đúng?',
+          options: {
+            A: 'Mở trình duyệt → nhập địa chỉ vào thanh địa chỉ → nhấn Enter.',
+            B: 'Mở Word → nhập địa chỉ → nhấn Space.',
+            C: 'Nhập địa chỉ vào thanh tìm kiếm của máy tính nhưng không cần trình duyệt.',
+            D: 'Nhập địa chỉ vào tên tệp.'
+          },
+          correct: 'A'
+        },
+        {
+          id: 16,
+          section: 'partC',
+          label: 'Câu 16',
+          points: 30,
+          text: 'Khi đang xem một trang web, em muốn quay lại trang vừa xem trước đó. Em nên sử dụng:',
+          options: {
+            A: 'Nút Quay lại của trình duyệt.',
+            B: 'Nút Tải xuống.',
+            C: 'Nút In.',
+            D: 'Nút Xóa.'
+          },
+          correct: 'A'
+        },
+        {
+          id: 17,
+          section: 'partC',
+          label: 'Câu 17',
+          points: 30,
+          text: 'Em thường xuyên truy cập một website để học tập và muốn lần sau truy cập nhanh hơn. Theo nội dung bài học, em có thể:',
+          options: {
+            A: 'Lưu địa chỉ trang web vào thanh dấu đánh dấu (Bookmarks).',
+            B: 'Xóa địa chỉ website.',
+            C: 'Tắt trình duyệt.',
+            D: 'Đổi tên máy tính.'
+          },
+          correct: 'A'
+        },
+        {
+          id: 18,
+          section: 'partC',
+          label: 'Câu 18',
+          points: 30,
+          text: 'Em đang xem một trang thông tin thời tiết. Trên trang có nhiều liên kết đến các nội dung khác nhau. Muốn xem thông tin chi tiết của một nội dung, em nên:',
+          options: {
+            A: 'Nháy chuột vào liên kết tương ứng.',
+            B: 'Tắt trang web.',
+            C: 'Khởi động lại máy tính.',
+            D: 'Xóa trình duyệt.'
+          },
+          correct: 'A'
+        },
+
+        // ==================== PHẦN D – VẬN DỤNG CAO – TÌNH HUỐNG (30P/câu) ====================
+        {
+          id: 19,
+          section: 'partD',
+          label: 'Câu 19 – TÌNH HUỐNG',
+          points: 30,
+          text: 'Trong giờ học, cô giáo yêu cầu Nam tìm thông tin về thời tiết. Nam mở trình duyệt Google Chrome nhưng lại nhập địa chỉ website vào một phần mềm soạn thảo văn bản nên không truy cập được trang web.\nNếu là Nam, em sẽ làm gì?',
+          options: {
+            A: 'Tiếp tục nhập địa chỉ vào Word.',
+            B: 'Mở trình duyệt web, nhập địa chỉ website vào thanh địa chỉ rồi nhấn Enter.',
+            C: 'Tắt máy tính.',
+            D: 'Xóa địa chỉ website.'
+          },
+          correct: 'B'
+        },
+        {
+          id: 20,
+          section: 'partD',
+          label: 'Câu 20 – TÌNH HUỐNG',
+          points: 30,
+          text: 'Lan đang tìm tài liệu học tập trên Internet. Lan truy cập một website và thấy một dòng chữ có thể nhấp vào. Khi đưa chuột đến dòng chữ, con trỏ chuyển thành hình bàn tay. Lan muốn xem nội dung được dẫn tới bởi dòng chữ đó.\nLan nên làm gì?',
+          options: {
+            A: 'Nháy chuột vào dòng chữ đó để mở liên kết.',
+            B: 'Tắt trình duyệt.',
+            C: 'Xóa website.',
+            D: 'Khởi động lại máy tính.'
+          },
+          correct: 'A'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. LẤY CÁC PHẦN TỬ DOM
+         ---------------------------------------------------------------------- */
+      const quizContainer = document.getElementById('quizContainer');
+      const progressText = document.getElementById('progressText');
+      const progressPercent = document.getElementById('progressPercent');
+      const progressFill = document.getElementById('progressFill');
+      const warningBanner = document.getElementById('warningBanner');
+      const closeWarningBtn = document.getElementById('closeWarningBtn');
+      const gradeBtn = document.getElementById('gradeBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const resultCard = document.getElementById('resultCard');
+      const resultStudentInfo = document.getElementById('resultStudentInfo');
+      const totalPValue = document.getElementById('totalPValue');
+      const score10Value = document.getElementById('score10Value');
+      const correctCountValue = document.getElementById('correctCountValue');
+      const resultRemark = document.getElementById('resultRemark');
+      const studentNameInput = document.getElementById('studentName');
+      const studentClassInput = document.getElementById('studentClass');
+      const confettiContainer = document.getElementById('confettiContainer');
+
+      // Các phần tử DOM cho Bảng lưu kết quả học sinh
+      const saveNotice = document.getElementById('saveNotice');
+      const storageBadge = document.getElementById('storageBadge');
+      const recordsTableBody = document.getElementById('recordsTableBody');
+      const recordSearchInput = document.getElementById('recordSearchInput');
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+      const clearAllBtn = document.getElementById('clearAllBtn');
+      const statTotalCount = document.getElementById('statTotalCount');
+      const statAvgScore = document.getElementById('statAvgScore');
+      const statExcellentCount = document.getElementById('statExcellentCount');
+      const confirmModal = document.getElementById('confirmModal');
+      const confirmModalMessage = document.getElementById('confirmModalMessage');
+      const modalCancelBtn = document.getElementById('modalCancelBtn');
+      const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+
+      // Các phần tử DOM cho hộp thoại kết nối Google Sheet
+      const openSheetModalBtn = document.getElementById('openSheetModalBtn');
+      const sheetModal = document.getElementById('sheetModal');
+      const closeSheetModalBtn = document.getElementById('closeSheetModalBtn');
+      const copyScriptBtn = document.getElementById('copyScriptBtn');
+      const appsScriptCode = document.getElementById('appsScriptCode');
+      const sheetUrlInput = document.getElementById('sheetUrlInput');
+      const saveSheetUrlBtn = document.getElementById('saveSheetUrlBtn');
+      const sheetStatusMsg = document.getElementById('sheetStatusMsg');
+
+      let isGraded = false;
+      let studentRecords = [];
+      let pendingConfirmAction = null;
+
+      /* ----------------------------------------------------------------------
+         3. HIỂN THỊ TỰ ĐỘNG 4 PHẦN VÀ 20 CÂU HỎI RA GIAO DIỆN
+         ---------------------------------------------------------------------- */
+      function renderQuiz() {
+        quizContainer.innerHTML = '';
+
+        SECTIONS.forEach(function (sec) {
+          const sectionEl = document.createElement('section');
+          sectionEl.className = 'section-block';
+          sectionEl.id = sec.id;
+
+          const headerEl = document.createElement('div');
+          headerEl.className = 'section-header';
+          headerEl.innerHTML =
+            '<h2 class="section-title">' + sec.title + '</h2>' +
+            '<span class="section-meta">' + sec.meta + '</span>';
+          sectionEl.appendChild(headerEl);
+
+          const sectionQuestions = QUESTIONS.filter(function (q) {
+            return q.section === sec.id;
+          });
+
+          sectionQuestions.forEach(function (q) {
+            const cardEl = document.createElement('article');
+            cardEl.className = 'question-card';
+            cardEl.id = 'card-q' + q.id;
+
+            // Dòng đầu thẻ câu hỏi: Số câu + điểm
+            const topEl = document.createElement('div');
+            topEl.className = 'question-top';
+            topEl.innerHTML =
+              '<span class="question-number">' + q.label + '</span>' +
+              '<span class="question-points">+' + q.points + 'P</span>';
+            cardEl.appendChild(topEl);
+
+            // Nội dung câu hỏi
+            const textEl = document.createElement('p');
+            textEl.className = 'question-text';
+            textEl.textContent = q.text;
+            cardEl.appendChild(textEl);
+
+            // Danh sách 4 đáp án A, B, C, D
+            const optionsEl = document.createElement('div');
+            optionsEl.className = 'options-list';
+
+            ['A', 'B', 'C', 'D'].forEach(function (key) {
+              const optionLabel = document.createElement('label');
+              optionLabel.className = 'option-item';
+              optionLabel.setAttribute('data-question', q.id);
+              optionLabel.setAttribute('data-option', key);
+
+              const radio = document.createElement('input');
+              radio.type = 'radio';
+              radio.name = 'q' + q.id;
+              radio.value = key;
+
+              // Lắng nghe sự kiện chọn đáp án
+              radio.addEventListener('change', function () {
+                handleOptionSelect(q.id, key);
+              });
+
+              const letterBadge = document.createElement('span');
+              letterBadge.className = 'option-letter';
+              letterBadge.textContent = key;
+
+              const optionText = document.createElement('span');
+              optionText.className = 'option-text';
+              optionText.textContent = q.options[key];
+
+              optionLabel.appendChild(radio);
+              optionLabel.appendChild(letterBadge);
+              optionLabel.appendChild(optionText);
+              optionsEl.appendChild(optionLabel);
+            });
+
+            cardEl.appendChild(optionsEl);
+
+            // Khu vực hiển thị kết quả đúng/sai của câu hỏi
+            const feedbackEl = document.createElement('div');
+            feedbackEl.className = 'question-feedback';
+            feedbackEl.id = 'feedback-q' + q.id;
+            cardEl.appendChild(feedbackEl);
+
+            sectionEl.appendChild(cardEl);
+          });
+
+          quizContainer.appendChild(sectionEl);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         4. XỬ LÝ KHI HỌC SINH CHỌN MỘT ĐÁP ÁN & CẬP NHẬT THANH TIẾN ĐỘ
+         ---------------------------------------------------------------------- */
+      function handleOptionSelect(questionId, selectedKey) {
+        if (isGraded) return;
+
+        const card = document.getElementById('card-q' + questionId);
+        // Xóa đánh dấu viền vàng (chưa làm) ngay khi học sinh chọn đáp án
+        card.classList.remove('unanswered');
+
+        // Highlight đáp án vừa chọn
+        const optionItems = card.querySelectorAll('.option-item');
+        optionItems.forEach(function (item) {
+          if (item.getAttribute('data-option') === selectedKey) {
+            item.classList.add('selected');
+          } else {
+            item.classList.remove('selected');
+          }
+        });
+
+        updateProgress();
+      }
+
+      function updateProgress() {
+        let answeredCount = 0;
+        QUESTIONS.forEach(function (q) {
+          const checked = document.querySelector('input[name="q' + q.id + '"]:checked');
+          if (checked) answeredCount++;
+        });
+
+        const total = QUESTIONS.length;
+        const percent = Math.round((answeredCount / total) * 100);
+
+        progressText.textContent = 'Câu ' + answeredCount + ' / ' + total;
+        progressPercent.textContent = 'Đã hoàn thành: ' + answeredCount + '/' + total + ' câu';
+        progressFill.style.width = percent + '%';
+
+        // Tự động ẩn thông báo cảnh báo nếu đã làm đủ 20 câu
+        if (answeredCount === total) {
+          warningBanner.classList.remove('show');
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         5. HÀM XÁC ĐỊNH NHẬN XÉT THEO THANG ĐIỂM 10
+         Ghi chú cho giáo viên về xử lý khoảng điểm trung gian (6.6–6.9 và 8.6–8.9):
+         - Điểm >= 9.0              → "🌟 Xuất sắc!"
+         - Điểm từ 7.0 đến 8.9      → "👍 Tốt!" (bao gồm mốc 7.0–8.5 và khoảng 8.6–8.9)
+         - Điểm từ 5.0 đến 6.9      → "💪 Cần luyện thêm!" (bao gồm mốc 5.0–6.5 và khoảng 6.6–6.9)
+         - Điểm < 5.0               → "📚 Xem lại bài nhé!"
+         Giáo viên có thể dễ dàng điều chỉnh các mốc số bên dưới nếu muốn.
+         ---------------------------------------------------------------------- */
+      function getRemarkByScore(score10) {
+        if (score10 >= 9.0) {
+          return '🌟 Xuất sắc!';
+        } else if (score10 >= 7.0) {
+          return '👍 Tốt!';
+        } else if (score10 >= 5.0) {
+          return '💪 Cần luyện thêm!';
+        } else {
+          return '📚 Xem lại bài nhé!';
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         6. HÀM CHẤM ĐIỂM TOÀN BỘ 20 CÂU HỎI
+         ---------------------------------------------------------------------- */
+      function gradeQuiz() {
+        try {
+          // Bước 1: Kiểm tra chống bỏ sót câu hỏi
+          const unansweredIds = [];
+          QUESTIONS.forEach(function (q) {
+            const card = document.getElementById('card-q' + q.id);
+            const checked = document.querySelector('input[name="q' + q.id + '"]:checked');
+            if (!checked) {
+              unansweredIds.push(q.id);
+              card.classList.add('unanswered');
+            } else {
+              card.classList.remove('unanswered');
+            }
+          });
+
+          // Nếu còn câu chưa trả lời → hiện cảnh báo và cuộn tới câu chưa làm đầu tiên
+          if (unansweredIds.length > 0) {
+            warningBanner.classList.add('show');
+            const firstUnansweredCard = document.getElementById('card-q' + unansweredIds[0]);
+            if (firstUnansweredCard) {
+              firstUnansweredCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            return;
+          }
+
+          // Ẩn cảnh báo nếu đã hoàn thành đủ 20 câu
+          warningBanner.classList.remove('show');
+          isGraded = true;
+
+          // Bước 2: Chấm điểm từng câu
+          let totalP = 0;
+          let correctCount = 0;
+
+          QUESTIONS.forEach(function (q) {
+            const card = document.getElementById('card-q' + q.id);
+            const feedbackEl = document.getElementById('feedback-q' + q.id);
+            const checked = document.querySelector('input[name="q' + q.id + '"]:checked');
+            const userAnswer = checked ? checked.value : null;
+
+            // Khóa lựa chọn sau khi đã chấm điểm (bấm LÀM LẠI để mở khóa)
+            const allOptions = card.querySelectorAll('.option-item');
+            allOptions.forEach(function (opt) {
+              opt.classList.add('disabled');
+              const radioInput = opt.querySelector('input[type="radio"]');
+              if (radioInput) radioInput.disabled = true;
+            });
+
+            // So sánh với đáp án đúng
+            card.classList.remove('correct', 'wrong', 'unanswered');
+            feedbackEl.className = 'question-feedback';
+
+            if (userAnswer === q.correct) {
+              totalP += q.points;
+              correctCount++;
+              card.classList.add('correct');
+              feedbackEl.classList.add('show-correct');
+              feedbackEl.textContent = '✅ Chính xác! +' + q.points + 'P';
+            } else {
+              card.classList.add('wrong');
+              feedbackEl.classList.add('show-wrong');
+              feedbackEl.innerHTML = '❌ Chưa chính xác!<br>Đáp án đúng: ' + q.correct;
+
+              // Đánh dấu nhẹ đáp án đúng để học sinh dễ đối chiếu
+              const correctOpt = card.querySelector('.option-item[data-option="' + q.correct + '"]');
+              if (correctOpt) {
+                correctOpt.classList.add('reveal-correct');
+              }
+            }
+          });
+
+          // Bước 3: Quy đổi điểm sang thang 10 và làm tròn 1 chữ số thập phân
+          const rawScore10 = (totalP / MAX_POINTS) * 10;
+          const score10 = Math.round(rawScore10 * 10) / 10;
+          const remark = getRemarkByScore(score10);
+
+          // Bước 4: Hiển thị bảng kết quả
+          const nameVal = studentNameInput.value.trim();
+          const classVal = studentClassInput.value.trim();
+          if (nameVal || classVal) {
+            resultStudentInfo.textContent =
+              'Học sinh: ' + (nameVal || 'Chưa nhập tên') +
+              '  •  Lớp: ' + (classVal || 'Chưa nhập lớp');
+          } else {
+            resultStudentInfo.textContent = 'Phiếu học tập Tin học 6 – Bài 6: Mạng thông tin toàn cầu';
+          }
+
+          totalPValue.textContent = totalP + 'P / ' + MAX_POINTS + 'P';
+          score10Value.textContent = score10.toFixed(1) + ' / 10';
+          correctCountValue.textContent = correctCount + ' / ' + QUESTIONS.length;
+          resultRemark.textContent = 'NHẬN XÉT: ' + remark;
+
+          resultCard.classList.add('show');
+          resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+          // Bước 5: Kích hoạt hiệu ứng 🎉 chúc mừng nhẹ nếu đạt từ 9 điểm trở lên
+          if (score10 >= 9.0) {
+            launchCelebration();
+          }
+
+          // Bước 6: Tự động lưu thông tin & kết quả học sinh vào Bảng lưu kết quả
+          saveStudentResult({
+            studentName: nameVal || 'Chưa nhập tên',
+            studentClass: classVal || 'Chưa nhập lớp',
+            correctCount: correctCount,
+            totalQuestions: QUESTIONS.length,
+            totalP: totalP,
+            maxP: MAX_POINTS,
+            score10: Number(score10.toFixed(1)),
+            remark: remark,
+            submittedAtText: formatVietnamDateTime(new Date()),
+            createdAt: Date.now()
+          });
+        } catch (error) {
+          console.error('Đã xảy ra lỗi khi chấm điểm:', error);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         7. HÀM LÀM LẠI (RESET TOÀN BỘ PHIẾU VỀ TRẠNG THÁI BAN ĐẦU)
+         ---------------------------------------------------------------------- */
+      function resetQuiz() {
+        isGraded = false;
+
+        // Xóa cảnh báo và bảng kết quả
+        warningBanner.classList.remove('show');
+        resultCard.classList.remove('show');
+        confettiContainer.innerHTML = '';
+
+        // Xóa dữ liệu kết quả cũ
+        totalPValue.textContent = '0P / ' + MAX_POINTS + 'P';
+        score10Value.textContent = '0.0 / 10';
+        correctCountValue.textContent = '0 / ' + QUESTIONS.length;
+        resultRemark.textContent = '';
+        saveNotice.textContent = '';
+
+        // Đưa toàn bộ 20 câu hỏi về trạng thái ban đầu
+        QUESTIONS.forEach(function (q) {
+          const card = document.getElementById('card-q' + q.id);
+          const feedbackEl = document.getElementById('feedback-q' + q.id);
+
+          card.classList.remove('correct', 'wrong', 'unanswered');
+          feedbackEl.className = 'question-feedback';
+          feedbackEl.innerHTML = '';
+
+          const optionItems = card.querySelectorAll('.option-item');
+          optionItems.forEach(function (opt) {
+            opt.classList.remove('selected', 'reveal-correct', 'disabled');
+            const radio = opt.querySelector('input[type="radio"]');
+            if (radio) {
+              radio.checked = false;
+              radio.disabled = false;
+            }
+          });
+        });
+
+        // Đặt lại thanh tiến độ về 0 / 20
+        updateProgress();
+
+        // Cuộn mượt lên đầu phiếu
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ----------------------------------------------------------------------
+         8. HIỆU ỨNG CHÚC MỪNG NHẸ (🎉) KHI ĐẠT >= 9 ĐIỂM
+         ---------------------------------------------------------------------- */
+      function launchCelebration() {
+        confettiContainer.innerHTML = '';
+        const icons = ['🎉', '⭐', '🌟', '✨', '🏆'];
+        const pieceCount = 26;
+
+        for (let i = 0; i < pieceCount; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti-piece';
+          piece.textContent = icons[i % icons.length];
+          piece.style.left = (Math.random() * 96 + 2) + '%';
+          piece.style.animationDuration = (Math.random() * 1.8 + 2.2) + 's';
+          piece.style.animationDelay = (Math.random() * 0.8) + 's';
+          confettiContainer.appendChild(piece);
+        }
+
+        // Tự dọn dẹp sau khi hiệu ứng kết thúc
+        setTimeout(function () {
+          confettiContainer.innerHTML = '';
+        }, 4500);
+      }
+
+      /* ----------------------------------------------------------------------
+         9. HỆ THỐNG LƯU TRỮ, HIỂN THỊ, TÌM KIẾM, XÓA & XUẤT EXCEL KẾT QUẢ
+         ---------------------------------------------------------------------- */
+      function formatVietnamDateTime(dateObj) {
+        const pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+        return (
+          pad(dateObj.getHours()) + ':' +
+          pad(dateObj.getMinutes()) + ' - ' +
+          pad(dateObj.getDate()) + '/' +
+          pad(dateObj.getMonth() + 1) + '/' +
+          dateObj.getFullYear()
+        );
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Lấy URL Google Sheet Web App hiện tại (ưu tiên URL đã lưu trong trình duyệt, sau đó tới URL gắn sẵn trong code)
+      function getGoogleSheetUrl() {
+        try {
+          const savedUrl = localStorage.getItem(STORAGE_KEY_SHEET_URL);
+          if (savedUrl && savedUrl.trim()) return savedUrl.trim();
+        } catch (err) {
+          console.warn('Không thể đọc localStorage:', err);
+        }
+        return DEFAULT_GOOGLE_SHEET_URL.trim();
+      }
+
+      // Cập nhật nhãn trạng thái kết nối Google Sheet
+      function updateStorageBadge() {
+        const url = getGoogleSheetUrl();
+        if (url) {
+          storageBadge.textContent = '✅ Đã kết nối Google Sheet (' + TARGET_GOOGLE_EMAIL + ')';
+          storageBadge.style.backgroundColor = '#dcfce7';
+          storageBadge.style.color = '#166534';
+        } else {
+          storageBadge.textContent = '⚠️ Chưa dán URL Google Sheet (' + TARGET_GOOGLE_EMAIL + ') • Đang lưu trên máy';
+          storageBadge.style.backgroundColor = '#fef9c3';
+          storageBadge.style.color = '#854d0e';
+        }
+      }
+
+      // Lưu danh sách vào localStorage của trình duyệt
+      function persistLocalRecords() {
+        try {
+          localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(studentRecords));
+        } catch (err) {
+          console.warn('Không thể lưu vào localStorage:', err);
+        }
+      }
+
+      // Khởi tạo dữ liệu đã lưu từ trình duyệt
+      function initStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_RECORDS);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              studentRecords = parsed;
+            }
+          }
+        } catch (err) {
+          console.warn('Lỗi đọc dữ liệu đã lưu:', err);
+          studentRecords = [];
+        }
+        updateStorageBadge();
+        renderRecordsTable();
+      }
+
+      // Gửi kết quả học sinh lên Google Sheet thông qua Google Apps Script Web App
+      async function sendToGoogleSheet(record) {
+        const webAppUrl = getGoogleSheetUrl();
+        if (!webAppUrl) {
+          return { sent: false, reason: 'no_url' };
+        }
+
+        try {
+          await fetch(webAppUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(record)
+          });
+          return { sent: true };
+        } catch (err) {
+          console.error('Lỗi gửi dữ liệu lên Google Sheet:', err);
+          return { sent: false, reason: 'network_error' };
+        }
+      }
+
+      // Lưu 1 bài làm của học sinh (vừa lưu bảng trên trang, vừa gửi về Google Sheet)
+      async function saveStudentResult(record) {
+        record.id = 'rec-' + Date.now();
+        record.targetEmail = TARGET_GOOGLE_EMAIL;
+        studentRecords.unshift(record);
+        persistLocalRecords();
+        renderRecordsTable();
+
+        const sheetUrl = getGoogleSheetUrl();
+        if (sheetUrl) {
+          saveNotice.textContent = '⏳ Đang gửi kết quả lên Google Sheet (' + TARGET_GOOGLE_EMAIL + ')...';
+          const res = await sendToGoogleSheet(record);
+          if (res.sent) {
+            saveNotice.textContent = '✅ Đã lưu kết quả trên trang và gửi về Google Sheet của ' + TARGET_GOOGLE_EMAIL + '!';
+          } else {
+            saveNotice.textContent = '⚠️ Đã lưu kết quả trên máy, nhưng không gửi được lên Google Sheet (hãy kiểm tra kết nối mạng).';
+          }
+        } else {
+          saveNotice.textContent = '✅ Đã lưu kết quả vào bảng bên dưới! (Bấm "📊 Kết nối Google Sheet" để đồng bộ về ' + TARGET_GOOGLE_EMAIL + ')';
+        }
+      }
+
+      // Hiển thị bảng kết quả và thống kê nhanh
+      function renderRecordsTable() {
+        const keyword = recordSearchInput.value.trim().toLowerCase();
+        const filtered = studentRecords.filter(function (item) {
+          if (!keyword) return true;
+          return (
+            item.studentName.toLowerCase().includes(keyword) ||
+            item.studentClass.toLowerCase().includes(keyword)
+          );
+        });
+
+        // Cập nhật thống kê nhanh dựa trên toàn bộ danh sách đang hiển thị
+        const total = filtered.length;
+        let sumScore = 0;
+        let excellentCount = 0;
+        filtered.forEach(function (item) {
+          sumScore += Number(item.score10) || 0;
+          if (Number(item.score10) >= 9.0) excellentCount++;
+        });
+
+        statTotalCount.textContent = total;
+        statAvgScore.textContent = total > 0 ? (sumScore / total).toFixed(1) : '0.0';
+        statExcellentCount.textContent = excellentCount;
+
+        if (filtered.length === 0) {
+          recordsTableBody.innerHTML =
+            '<tr><td colspan="9" class="empty-records">' +
+            (studentRecords.length === 0
+              ? 'Chưa có bài làm nào được lưu. Khi học sinh bấm "CHẤM ĐIỂM", kết quả sẽ tự động lưu tại đây.'
+              : 'Không tìm thấy học sinh nào khớp với từ khóa tìm kiếm.') +
+            '</td></tr>';
+          return;
+        }
+
+        recordsTableBody.innerHTML = filtered
+          .map(function (item, idx) {
+            return (
+              '<tr>' +
+                '<td><strong>' + (idx + 1) + '</strong></td>' +
+                '<td><strong>' + escapeHtml(item.studentName) + '</strong></td>' +
+                '<td>' + escapeHtml(item.studentClass) + '</td>' +
+                '<td>' + item.correctCount + ' / ' + item.totalQuestions + '</td>' +
+                '<td>' + item.totalP + 'P / ' + item.maxP + 'P</td>' +
+                '<td><span class="score-chip">' + Number(item.score10).toFixed(1) + '</span></td>' +
+                '<td>' + escapeHtml(item.remark) + '</td>' +
+                '<td>' + escapeHtml(item.submittedAtText) + '</td>' +
+                '<td><button type="button" class="btn-delete-row" data-id="' + escapeHtml(item.id) + '">Xóa</button></td>' +
+              '</tr>'
+            );
+          })
+          .join('');
+      }
+
+      // Xóa một bản ghi theo ID
+      function deleteRecordById(recordId) {
+        studentRecords = studentRecords.filter(function (item) {
+          return item.id !== recordId;
+        });
+        persistLocalRecords();
+        renderRecordsTable();
+      }
+
+      // Xóa toàn bộ danh sách trên trình duyệt
+      function clearAllRecords() {
+        studentRecords = [];
+        persistLocalRecords();
+        renderRecordsTable();
+      }
+
+      // Xuất danh sách ra file CSV (mở trực tiếp bằng Excel không lỗi tiếng Việt)
+      function exportRecordsToCsv() {
+        if (studentRecords.length === 0) {
+          saveNotice.textContent = '⚠️ Chưa có dữ liệu kết quả nào để xuất file.';
+          return;
+        }
+
+        const headers = ['STT', 'Họ và tên', 'Lớp', 'Số câu đúng', 'Tổng điểm P', 'Điểm thang 10', 'Nhận xét', 'Thời gian nộp'];
+        const csvSafe = function (val) {
+          const text = String(val).replace(/"/g, '""');
+          return '"' + text + '"';
+        };
+
+        const rows = [headers.map(csvSafe).join(',')];
+        studentRecords.forEach(function (item, index) {
+          rows.push([
+            index + 1,
+            item.studentName,
+            item.studentClass,
+            item.correctCount + '/' + item.totalQuestions,
+            item.totalP + '/' + item.maxP,
+            Number(item.score10).toFixed(1),
+            item.remark,
+            item.submittedAtText
+          ].map(csvSafe).join(','));
+        });
+
+        // Thêm BOM UTF-8 để Excel hiển thị chuẩn tiếng Việt
+        const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'ket_qua_tin6_bai6.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      // Mở / đóng hộp thoại xác nhận tùy chỉnh
+      function openConfirmModal(message, onConfirm) {
+        confirmModalMessage.textContent = message;
+        pendingConfirmAction = onConfirm;
+        confirmModal.classList.add('show');
+      }
+
+      function closeConfirmModal() {
+        confirmModal.classList.remove('show');
+        pendingConfirmAction = null;
+      }
+
+      /* ----------------------------------------------------------------------
+         10. GẮN SỰ KIỆN VÀ KHỞI TẠO TRANG
+         ---------------------------------------------------------------------- */
+      gradeBtn.addEventListener('click', gradeQuiz);
+      resetBtn.addEventListener('click', resetQuiz);
+      closeWarningBtn.addEventListener('click', function () {
+        warningBanner.classList.remove('show');
+      });
+
+      recordSearchInput.addEventListener('input', renderRecordsTable);
+      exportCsvBtn.addEventListener('click', exportRecordsToCsv);
+
+      clearAllBtn.addEventListener('click', function () {
+        if (studentRecords.length === 0) return;
+        openConfirmModal('Thầy/cô có chắc chắn muốn xóa toàn bộ danh sách kết quả đã lưu không?', clearAllRecords);
+      });
+
+      recordsTableBody.addEventListener('click', function (e) {
+        const btn = e.target.closest('.btn-delete-row');
+        if (!btn) return;
+        const recordId = btn.getAttribute('data-id');
+        openConfirmModal('Thầy/cô có chắc chắn muốn xóa kết quả của học sinh này không?', function () {
+          deleteRecordById(recordId);
+        });
+      });
+
+      modalCancelBtn.addEventListener('click', closeConfirmModal);
+      modalConfirmBtn.addEventListener('click', function () {
+        if (typeof pendingConfirmAction === 'function') {
+          pendingConfirmAction();
+        }
+        closeConfirmModal();
+      });
+
+      // Sự kiện hộp thoại kết nối Google Sheet
+      openSheetModalBtn.addEventListener('click', function () {
+        sheetUrlInput.value = getGoogleSheetUrl();
+        sheetStatusMsg.textContent = '';
+        sheetModal.classList.add('show');
+      });
+
+      closeSheetModalBtn.addEventListener('click', function () {
+        sheetModal.classList.remove('show');
+      });
+
+      copyScriptBtn.addEventListener('click', function () {
+        appsScriptCode.select();
+        appsScriptCode.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          sheetStatusMsg.style.color = '#166534';
+          sheetStatusMsg.textContent = '✅ Đã sao chép mã Apps Script! Hãy dán vào Tiện ích mở rộng → Apps Script trên Google Sheet.';
+        } catch (err) {
+          sheetStatusMsg.style.color = '#dc2626';
+          sheetStatusMsg.textContent = '⚠️ Không thể tự sao chép, thầy/cô vui lòng bôi đen đoạn mã và nhấn Ctrl+C.';
+        }
+      });
+
+      saveSheetUrlBtn.addEventListener('click', function () {
+        const url = sheetUrlInput.value.trim();
+        if (url && !url.startsWith('https://script.google.com/macros/s/')) {
+          sheetStatusMsg.style.color = '#dc2626';
+          sheetStatusMsg.textContent = '⚠️ URL không đúng định dạng Google Apps Script (phải bắt đầu bằng https://script.google.com/macros/s/).';
+          return;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY_SHEET_URL, url);
+        } catch (err) {
+          console.warn('Không thể lưu URL:', err);
+        }
+        updateStorageBadge();
+        sheetStatusMsg.style.color = '#166534';
+        sheetStatusMsg.textContent = url
+          ? '✅ Đã lưu kết nối Google Sheet thành công! Mọi bài làm mới sẽ tự động ghi vào trang tính.'
+          : 'ℹ️ Đã xóa URL kết nối Google Sheet.';
+      });
+
+      // Khởi tạo giao diện câu hỏi và hệ thống lưu trữ khi tải trang
+      renderQuiz();
+      updateProgress();
+      initStorage();
+    })();
+  </script>
+</body>
+</html>
